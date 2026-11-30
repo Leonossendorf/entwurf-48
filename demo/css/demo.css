@@ -39,3 +39,15 @@ p.demo-hinweis { margin: 0; padding: .6rem 1rem 1rem; text-align: center; font-s
 
 /* Kachel mit Link (Dachstuehle): Beschriftung sieht aus wie bei den anderen Kacheln */
 .demo-klick h4 a { font-family: inherit !important; font-size: inherit !important; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit !important; text-decoration: none; text-transform: uppercase; }
+
+/* Menue mit sechs Punkten (30.11.): Abstaende schrumpfen mit der Breite, damit alles in eine Zeile passt */
+@media (min-width: 600px) {
+  .wp-block-navigation__container > li + li > .wp-block-navigation-item__content { padding-left: clamp(8px, 1.1vw, 25px) !important; }
+  .wp-block-navigation__container > li + li > .wp-block-navigation-item__content::before { margin-right: clamp(8px, 1.1vw, 25px) !important; }
+  .wp-block-navigation__container .wp-block-navigation-item__content { font-size: clamp(16px, 1.45vw, 22px) !important; }
+}
+/* bis 1279 px Menue-Knopf statt Leiste, sonst bricht die Leiste um */
+@media (min-width: 860px) and (max-width: 1279px) {
+  .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none !important; }
+  .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex !important; }
+}
