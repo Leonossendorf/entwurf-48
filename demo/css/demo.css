@@ -55,3 +55,7 @@ p.demo-hinweis { margin: 0; padding: .6rem 1rem 1rem; text-align: center; font-s
 /* Ueberschriften als echter Text statt Bild mit alter Schrift (01.12.) */
 .sh-ebene svg.sh-bildtitel { display: block; width: 100%; height: 100%; overflow: visible; }
 svg.sh-bildtitel text { font-kerning: normal; }
+
+/* Das Malzeichen der Titel-Schrift (Londrina Solid) sieht wie ein Kaestchen aus.
+   Fuer genau dieses Zeichen nimmt die Titel-Schrift das Zeichen aus der Textschrift (01.12.). */
+@font-face { font-family: "Schophuis Titel"; src: url("/demo/fonts/SchophuisText-Bold.woff2") format("woff2"); font-weight: 600; font-style: normal; unicode-range: U+00D7; }
