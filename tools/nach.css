@@ -61,7 +61,7 @@ picture{display:contents}
 .dachd-subline .zim-denkmal [class*=als-h]::before{aspect-ratio:700/84}
 
 /* nur fuer Vorleseprogramme */
-.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;color:#000!important;background:#fff}
 .custom-logo-link,.footer-social a{position:relative}
 .dach-kante{display:block;width:100%;height:auto;aspect-ratio:2270.6/195.8;margin-top:-1px}
 .fliess{margin-block-start:.7em!important}
