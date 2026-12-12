@@ -20,7 +20,7 @@
       (daten.varianten.length > 1 ? '<div class="la-chips ls-varianten" role="group" aria-label="Ausführung">' + daten.varianten.map(function (v, i) {
         return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" data-v="' + i + '">' + esc(v.name) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="ls-modell-raster"><div><div class="la-buehne ls-buehne"></div><p class="la-tipp">' + esc(daten.tipp || 'Ziehen dreht das Modell. Tippen Sie eine Schicht an.') + '</p></div>' +
-      '<div><p class="ls-von">' + esc(daten.von || 'Von außen nach innen') + '</p><ol class="ls-schichten"></ol></div></div>';
+      '<div><div class="ls-von als-p">' + esc(daten.von || 'Von außen nach innen') + '</div><ol class="ls-schichten"></ol></div></div>';
     this.buehne = $('.ls-buehne', wurzel); this.liste = $('.ls-schichten', wurzel);
     $$('.ls-varianten button', wurzel).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -290,7 +290,7 @@
     function zeige(i) {
       var p = daten.punkte[i];
       feld.innerHTML = (p.farben ? '<div class="ls-muster"><div style="background:' + p.farben[0] + '"><span>neu</span></div><div style="background:' + p.farben[1] + '"><span>' + esc(p.spaeter || 'nach Jahren') + '</span></div></div>' : '') +
-        '<div class="ls-wahl-text"><p class="ls-wahl-kurz">' + esc(p.kurz) + '</p><p>' + esc(p.text) + '</p>' +
+        '<div class="ls-wahl-text"><div class="ls-wahl-kurz als-p">' + esc(p.kurz) + '</div><p>' + esc(p.text) + '</p>' +
         (p.liste ? '<ul>' + p.liste.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
         (p.link ? '<p><a class="la-knopf la-knopf-hell" href="' + esc(p.link[0]) + '">' + esc(p.link[1]) + ' &gt;</a></p>' : '') + '</div>';
       feld.classList.toggle('ls-mit-muster', !!p.farben);

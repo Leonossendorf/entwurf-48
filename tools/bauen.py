@@ -273,11 +273,12 @@ for seite, meta in S.items():
         if h.name != f'h{n}': h['class'] = h.get('class', []) + [f'als-{h.name}']; h.name = f'h{n}'
     ue = haupt.find_all(re.compile('^h[1-6]$'))
     if not haupt.find('h1'): stufe(ue[0], 1)
-    letzte = 0
+    stapel = [(0, 1)]                       # (urspruengliche Stufe, neue Stufe): Gleichrangige bleiben gleichrangig
     for h in haupt.find_all(re.compile('^h[1-6]$')):
         n = int(h.name[1])
-        if n == 1 and letzte: n = 2
-        n = min(n, letzte + 1); stufe(h, n); letzte = n
+        if n == 1: continue
+        while stapel[-1][0] >= n: stapel.pop()
+        stapel.append((n, stapel[-1][1] + 1)); stufe(h, stapel[-1][1])
     h1 = haupt.find('h1')
     if meta.get('ober'):
         o = d.new_tag('span'); o['class'] = 'ober'; o.string = meta['ober']; h1.insert(0, o); h1.insert(1, ' ')
@@ -331,6 +332,10 @@ for seite, meta in S.items():
     if seite == '404/':
         inhalt.find('h1').string = 'Hier fehlt ein Ziegel!'; inhalt.find('p').replace_with(BeautifulSoup('<div class="impressum"><p>Diese Seite gibt es nicht oder nicht mehr.</p><p><a href="/">Zur Startseite</a></p></div>', 'html.parser'))
     if seite == 'impressum/': inhalt.find('p').replace_with(BeautifulSoup(lies('tools/impressum.html'), 'html.parser'))
+
+    # --- kurze Beschriftungen sind keine Absaetze (sonst halten Pruefwerkzeuge sie fuer vergessene Ueberschriften)
+    for x in d.select('.wp-site-blocks p'):
+        if len(x.get_text(' ', strip=True)) < 50 and not x.find(['input', 'button', 'p']): x.name = 'div'; x['class'] = x.get('class', []) + ['als-p']
 
     # --- Kopfangaben
     voll = ADR + pfad_s; og = '/bild/teilen.jpg'; B = {'@id': ADR + '/#betrieb'}

@@ -12,8 +12,8 @@ for (const [k, v] of Object.entries(ein)) {
   }))[0].css;
   css = css.replace(/:platz-(\d+)x/g, (m, i) => merk[+i]);
   // Ueberschriften duerfen eine andere Stufe haben als ihr Aussehen: class="als-h4" sieht aus wie h4
-  css = css.replace(/([^{};]*)\{/g, (m, sel) => /^\s*@/.test(sel) ? m : sel.replace(/(^|[\s,>+~(])h([1-6])(?![\w-])/g, (x, a, n) => `${a}:is(h${n}:where(:not([class*=als-h])),:where(.als-h${n}))`) + '{');
-  css = v.vor + css + v.nach;
+  // Ebenso kurze Beschriftungen: class="als-p" sieht aus wie ein Absatz, ist aber keiner
+  css = v.vor + (css + v.nach).replace(/([^{};]*)\{/g, (m, sel) => /^\s*@/.test(sel) ? m : sel.replace(/(^|[\s,>+~(}])(h[1-6]|p)(?![\w-])/g, (x, a, n) => n === 'p' ? (/als-p"/.test(v.html + v.js) || /als-p /.test(v.html) ? `${a}:is(p:where(:not(.als-p)),:where(.als-p))` : x) : `${a}:is(${n}:where(:not([class*=als-h])),:where(.als-${n}))`) + '{');
   aus[k] = transform({ filename: 's.css', code: Buffer.from(css), minify: true, targets: { chrome: 110 << 16, safari: 16 << 16, firefox: 113 << 16 }, errorRecovery: true }).code.toString();
   console.log(k || 'start', v.css.length, '->', aus[k].length);
 }

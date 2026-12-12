@@ -21,7 +21,7 @@ a.sh-ebene{transition:filter .25s}
 .sh-hero.js-warte{opacity:1}
 
 /* ---------- Zeile ueber der Hauptueberschrift ---------- */
-h1 span.ober{display:block;margin:0 0 .5rem;font:600 clamp(17px,1.5vw,22px)/1.35 "Schophuis Text Bold",sans-serif!important;color:#3f5400!important;text-transform:none;letter-spacing:0}
+main .entry-content span.ober{display:block;margin:0 0 .5rem;font:600 clamp(17px,1.5vw,22px)/1.35 "Schophuis Text Bold",sans-serif!important;color:#3f5400!important;text-transform:none;letter-spacing:0}
 
 /* ---------- WhatsApp-Knopf ---------- */
 a.wa-knopf{position:fixed;right:30px;bottom:30px;z-index:160;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1f8a35;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .2s}
@@ -49,11 +49,12 @@ main,.wp-site-blocks>header{margin:0!important}
 .advgb-accordion-header.ui-state-active .advgb-icon-opened,.advgb-accordion-header:not(.ui-state-active) .advgb-icon-closed{display:block!important}
 
 /* ---------- Kontrast: kleine gruene Schrift auf Weiss und weisse Schrift auf gruenen Schildern gut lesbar ---------- */
-.la p.la-unterzeile{color:#5c7a00}
+.la p.la-unterzeile,.la p.la-tuer-fuer,p.demo-kachel-zeile{color:#5c7a00!important}
+.la .la-weg-nr{background:#5f7e00!important}
 picture{display:contents}
 .la .df-hero-foto{width:100%}
 
 /* Schilder unter den Kacheln: dunkleres Gruen, damit die weisse Schrift gut lesbar ist */
-.dachd-subline .dachd-subline-inner :is(h2,h3,h4),.zimm-acc .zimm-acc-titel{position:relative;z-index:0;background:none!important}
-.dachd-subline .dachd-subline-inner :is(h2,h3,h4)::before{content:"";position:absolute;z-index:-1;left:0;top:0;height:100%;aspect-ratio:609/84;max-width:100%;background:#5f7e00;clip-path:polygon(15.6% 0,1.6% 3%,0 100%,96.4% 97%,100% 3%)}
-.dachd-subline .dachd-subline-inner :is(h2,h3,h4) a{background-color:#5f7e00}
+.dachd-subline .dachd-subline-inner [class*=als-h],.zimm-acc .zimm-acc-titel{position:relative;z-index:0;background:none!important}
+.dachd-subline .dachd-subline-inner [class*=als-h]::before{content:"";position:absolute;z-index:-1;left:0;top:0;height:100%;aspect-ratio:609/84;max-width:100%;background:#5f7e00;clip-path:polygon(15.6% 0,1.6% 3%,0 100%,96.4% 97%,100% 3%)}
+.dachd-subline .dachd-subline-inner [class*=als-h] a{background-color:#5f7e00}
