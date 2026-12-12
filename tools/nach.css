@@ -1,0 +1,59 @@
+/* steht nach allem anderen: Regeln der fertigen Fassung */
+/* ---------- Startbilder ohne Skript: Hoehe und Lage rechnet der Browser selbst ---------- */
+.sh-hero::before{content:"";display:block}
+.sh-ebene{opacity:1;transform:none;transition:none;will-change:auto}
+.sh-ebene img{object-fit:cover}
+.sh-welle{display:block;width:100%;height:100%}
+svg.la-hero-kante{overflow:visible}
+.sh-grund{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top}
+@media (max-width:777.98px){.sh-grund{inset:auto 0 0;height:auto}}
+a.sh-ebene{transition:filter .25s}
+@keyframes sh-links{from{transform:translateX(-90px)}}
+@keyframes sh-rechts{from{transform:translateX(90px)}}
+@keyframes sh-unten{from{transform:translateY(110px)}}
+@media (prefers-reduced-motion:no-preference){
+  .sh-sofort .sh-ebene,.sh-da .sh-ebene{animation:var(--d,600ms) cubic-bezier(.2,.7,.2,1) var(--v,0ms) backwards}
+  .sh-sofort .sh-von-left,.sh-da .sh-von-left{animation-name:sh-links}
+  .sh-sofort .sh-von-right,.sh-da .sh-von-right{animation-name:sh-rechts}
+  .sh-sofort .sh-von-bottom,.sh-da .sh-von-bottom{animation-name:sh-unten}
+}
+.js-warte{opacity:0}
+.sh-hero.js-warte{opacity:1}
+
+/* ---------- Zeile ueber der Hauptueberschrift ---------- */
+h1 span.ober{display:block;margin:0 0 .5rem;font:600 clamp(17px,1.5vw,22px)/1.35 "Schophuis Text Bold",sans-serif!important;color:#3f5400!important;text-transform:none;letter-spacing:0}
+
+/* ---------- WhatsApp-Knopf ---------- */
+a.wa-knopf{position:fixed;right:30px;bottom:30px;z-index:160;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1f8a35;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .2s}
+a.wa-knopf:hover{transform:scale(1.07)}
+a.wa-knopf svg{width:32px;height:32px}
+@media (max-width:600px){a.wa-knopf{right:16px;bottom:16px}}
+
+/* ---------- 3D-Standbild im Startbild ---------- */
+.la-hero-3d{position:relative}
+.drei-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.la-hero-3d:has(canvas) .drei-bild{display:none}
+
+/* ---------- Tastatur: sichtbarer Rahmen, Sprung zum Inhalt ---------- */
+:focus-visible{outline:3px solid #002e18;outline-offset:3px}
+
+main,.wp-site-blocks>header{margin:0!important}
+.auf-knopf{all:unset;cursor:pointer;display:block;width:100%}
+.auf-knopf:focus-visible{outline:3px solid #002e18;outline-offset:3px}
+.advgb-accordion-header{cursor:pointer}
+.impressum{max-width:760px;margin:0 auto;padding:0 24px 80px}
+.impressum a{text-decoration:underline!important}
+
+/* ---------- Aufklapper: Plus und Minus ---------- */
+.advgb-accordion-header .advgb-accordion-header-icon svg{display:none!important}
+.advgb-accordion-header.ui-state-active .advgb-icon-opened,.advgb-accordion-header:not(.ui-state-active) .advgb-icon-closed{display:block!important}
+
+/* ---------- Kontrast: kleine gruene Schrift auf Weiss und weisse Schrift auf gruenen Schildern gut lesbar ---------- */
+.la p.la-unterzeile{color:#5c7a00}
+picture{display:contents}
+.la .df-hero-foto{width:100%}
+
+/* Schilder unter den Kacheln: dunkleres Gruen, damit die weisse Schrift gut lesbar ist */
+.dachd-subline .dachd-subline-inner :is(h2,h3,h4),.zimm-acc .zimm-acc-titel{position:relative;z-index:0;background:none!important}
+.dachd-subline .dachd-subline-inner :is(h2,h3,h4)::before{content:"";position:absolute;z-index:-1;left:0;top:0;height:100%;aspect-ratio:609/84;max-width:100%;background:#5f7e00;clip-path:polygon(15.6% 0,1.6% 3%,0 100%,96.4% 97%,100% 3%)}
+.dachd-subline .dachd-subline-inner :is(h2,h3,h4) a{background-color:#5f7e00}
