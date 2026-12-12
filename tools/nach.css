@@ -59,3 +59,10 @@ picture{display:contents}
 .dachd-subline .dachd-subline-inner [class*=als-h]::before{content:"";position:absolute;z-index:-1;left:0;top:0;height:100%;aspect-ratio:609/84;max-width:100%;background:#5f7e00;clip-path:polygon(15.6% 0,1.6% 3%,0 100%,96.4% 97%,100% 3%)}
 .dachd-subline .dachd-subline-inner [class*=als-h] a{background-color:#5f7e00}
 .dachd-subline .zim-denkmal [class*=als-h]::before{aspect-ratio:700/84}
+
+/* nur fuer Vorleseprogramme */
+.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.custom-logo-link,.footer-social a{position:relative}
+.dach-kante{display:block;width:100%;height:auto;aspect-ratio:2270.6/195.8;margin-top:-1px}
+.fliess{margin-block-start:.7em!important}
+.fliess a{color:#4f6900!important;text-decoration:underline!important;text-underline-offset:3px}

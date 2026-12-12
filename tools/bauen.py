@@ -213,7 +213,7 @@ for seite, meta in S.items():
         a.attrs.pop('aria-current', None); h = a['href']
         if seite and pfad_s == h: a['aria-current'] = 'page'
         elif seite and pfad_s.startswith(h) and pfad_s != '/dachdeckerei/dachfenster/': a['aria-current'] = 'true'
-    d.select_one('.custom-logo-link')['aria-label'] = 'Schophuis, zur Startseite'
+    lo = d.select_one('.custom-logo-link'); lo.append(BeautifulSoup('<span class="nur-vorlesen">Zur Startseite</span>', 'html.parser'))
 
     # --- Inhalt in <main>
     inhalt = d.select_one('.entry-content'); haupt = d.new_tag('main'); haupt['id'] = 'inhalt'; inhalt.wrap(haupt)
@@ -249,6 +249,16 @@ for seite, meta in S.items():
             gi = d.new_tag('img'); gi.attrs = {'class': 'sh-grund', 'src': m.group(1), 'alt': ALT.get(m.group(1), ''), 'data-grund': '1'}; h.insert(0, gi); vorn.insert(0, gi)
     for im in d.find_all('img', src=re.compile('Gruppe%2063')):
         s = BeautifulSoup(WELLE, 'html.parser').svg; s['class'] = im.get('class') or ['sh-welle']; im.replace_with(s)
+    # reine Schmuckbilder sind Hintergrund, keine Inhalts-Bilder
+    for im in d.select('.sh-ebene img[alt=""]'):
+        u = im['src']
+        if any(x in u for x in ('grounge', 'Gruppe-57.png', 'bgset-hero', 'Gruppe-100.svg', '25012920-2.png')):
+            kl = 'deko-' + re.sub(r'[^a-z0-9]+', '-', pathlib.Path(urllib.parse.unquote(u)).stem.lower()).strip('-')
+            if f'.{kl}{{' not in nach: nach += css_bilder(f'.{kl}{{width:100%;height:100%;background:url({u}) center/cover no-repeat}}')
+            x = d.new_tag('div'); x['class'] = kl; im.replace_with(x); vorn = [v for v in vorn if v is not im]
+    for im in d.find_all('img', src=re.compile(r'Gruppe-56-1\.svg')):
+        s = BeautifulSoup('<svg viewBox="0 0 2270.6 195.8" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0H2270.6L605.6 195.8Z"></path></svg>', 'html.parser').svg
+        s['class'] = ['dach-kante']; im.replace_with(s)
     vorn += d.select('.ds-hero-bild, .df-hero-foto img')
 
     for k in d.select('.wp-block-column'):           # Teamfotos: Name und Beruf aus dem Text darunter
@@ -266,7 +276,7 @@ for seite, meta in S.items():
         p = pfad(i['href']); i['href'] = kopie(p) if p.suffix == '.svg' else webp(p, groesse(p)[0], 90)
     for im in d.select('.footer-social img'): im['width'] = im['height'] = '20'
     for a, t in (('facebook', 'Schophuis auf Facebook'), ('instagram', 'Schophuis auf Instagram')):
-        for x in d.select(f'footer a[href*="{a}"]'): x['aria-label'] = t; x['rel'] = 'noopener'; x['target'] = '_blank'
+        for x in d.select(f'footer a[href*="{a}"]'): x.append(BeautifulSoup(f'<span class="nur-vorlesen">{t}</span>', 'html.parser')); x['rel'] = 'noopener'; x['target'] = '_blank'
 
     # --- Ueberschriften: eine Hauptueberschrift, keine Stufe uebersprungen, Aussehen bleibt
     def stufe(h, n):
@@ -333,6 +343,10 @@ for seite, meta in S.items():
         inhalt.find('h1').string = 'Hier fehlt ein Ziegel!'; inhalt.find('p').replace_with(BeautifulSoup('<div class="impressum"><p>Diese Seite gibt es nicht oder nicht mehr.</p><p><a href="/">Zur Startseite</a></p></div>', 'html.parser'))
     if seite == 'impressum/': inhalt.find('p').replace_with(BeautifulSoup(lies('tools/impressum.html'), 'html.parser'))
 
+    # --- Fettschrift: ganze Absaetze und Listen nur fett aussehen lassen, nicht als "wichtig" auszeichnen
+    for x in d.select('main strong'):
+        if len(x.get_text(strip=True)) > 60 or x.parent.name == 'li': x.name = 'span'; x['class'] = ['als-strong']
+
     # --- kurze Beschriftungen sind keine Absaetze (sonst halten Pruefwerkzeuge sie fuer vergessene Ueberschriften)
     for x in d.select('.wp-site-blocks p'):
         if len(x.get_text(' ', strip=True)) < 50 and not x.find(['input', 'button', 'p']): x.name = 'div'; x['class'] = x.get('class', []) + ['als-p']
@@ -381,7 +395,7 @@ for seite, meta in S.items():
 <script type="application/ld+json">{ld}</script>'''
     b = re.sub(r'\n\s*\n+', '\n', body.decode(formatter='minimal')).replace('</body>', '\n'.join(ende) + '\n</body>')
     b = re.sub(r'<(image|br|img|input|hr|source)\b([^>]*?)\s*/?>', lambda m: f'<{m.group(1)}{m.group(2)}' + ('/>' if m.group(1) == 'image' else '>'), b)
-    seiten[seite] = dict(kopf=kopf, body=b, css=css, vor=VOR + bg_var(css), nach=nach, js=seitenjs)
+    seiten[seite] = dict(kopf=kopf, body=b, css=css, vor=VOR + bg_var(css + nach), nach=nach, js=seitenjs)
 
 # ---------- CSS je Seite ----------
 ein, aus = pathlib.Path(tempfile.mktemp('.json')), pathlib.Path(tempfile.mktemp('.json'))
