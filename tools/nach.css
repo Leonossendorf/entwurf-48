@@ -58,3 +58,4 @@ picture{display:contents}
 .dachd-subline .dachd-subline-inner [class*=als-h],.zimm-acc .zimm-acc-titel{position:relative;z-index:0;background:none!important}
 .dachd-subline .dachd-subline-inner [class*=als-h]::before{content:"";position:absolute;z-index:-1;left:0;top:0;height:100%;aspect-ratio:609/84;max-width:100%;background:#5f7e00;clip-path:polygon(15.6% 0,1.6% 3%,0 100%,96.4% 97%,100% 3%)}
 .dachd-subline .dachd-subline-inner [class*=als-h] a{background-color:#5f7e00}
+.dachd-subline .zim-denkmal [class*=als-h]::before{aspect-ratio:700/84}
