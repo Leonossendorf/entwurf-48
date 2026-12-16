@@ -54,28 +54,6 @@
     el.querySelector('button').addEventListener('click', abwahl);
   }
 
-  /* ---------- Preisschaetzung (unverbindlich, netto ab Werk) ---------- */
-  function euro(x) { return z(x, 0) + ' €'; }
-  function preisHtml(p, extra) {
-    return '<p class="la-preis-spanne"><span>Geschätzt, netto ab Werk</span><b>' + euro(p.von) + ' bis ' + euro(p.bis) + '</b><small>zzgl. 19 % MwSt.</small></p>' +
-      '<table class="la-preis-tab"><tbody>' +
-      '<tr><td>Arbeitsvorbereitung, pauschal</td><td class="r">' + euro(p.av) + '</td></tr>' +
-      '<tr><td>Holz: ' + z(p.m3, 2) + ' m³ mit Verschnitt × ' + euro(p.eurM3) + '</td><td class="r">' + euro(p.holz) + '</td></tr>' +
-      '<tr><td>Abbund: ' + z(p.lfm, 0) + ' m × ' + z(p.eurLfm, 2) + ' €</td><td class="r">' + euro(p.abbund) + '</td></tr>' +
-      '</tbody></table>' +
-      '<p class="la-klein">Nicht enthalten: ' + (extra || 'Verbindungsmittel, Lieferung') + '. Unverbindliche Schätzung aus der Holzmenge, das genaue Angebot macht Schophuis. <em class="demo-offen" title="Werte aus zwei Angeboten abgeleitet">Faustwerte noch zu bestätigen</em></p>';
-  }
-  function preisText(p) { return euro(p.von) + ' bis ' + euro(p.bis) + ' netto ab Werk (unverbindliche Schätzung)'; }
-  /* Kasten mit Knopf "Preisschätzung kalkulieren"; rechne() liefert {p, extra} oder null */
-  function preisKasten(el, rechne) {
-    if (!el) return function () { };
-    el.innerHTML = '<button type="button" class="la-knopf la-preis-knopf">Was kostet das? &gt;</button><div class="la-preis-ergebnis" aria-live="polite" hidden></div>';
-    var knopf = el.querySelector('button'), box = el.querySelector('.la-preis-ergebnis'), offen = false;
-    function zeige() { var r = rechne(); if (!r) return; box.innerHTML = preisHtml(r.p, r.extra); }
-    knopf.addEventListener('click', function () { offen = true; knopf.hidden = true; box.hidden = false; zeige(); });
-    return function (zu) { if (zu) { offen = false; knopf.hidden = false; box.hidden = true; } else if (offen) zeige(); };
-  }
-
   /* ---------- Anfrage als Mail ---------- */
   function alsText(html) { var d = document.createElement('div'); d.innerHTML = String(html).replace(/<br\s*\/?>/gi, ', '); return d.textContent.trim(); }
   function mailText(zeilen, zusatz) {
@@ -116,7 +94,7 @@
   }
 
   /* ================= Unternehmen: Upload ================= */
-  var zustand = { dateien: [], modell: null, viewer: null, erg: null, modus: 'datei', wahl: -1, preisNeu: function () { } };
+  var zustand = { dateien: [], modell: null, viewer: null, erg: null, modus: 'datei', wahl: -1 };
 
   function setModus(m, rollen) {
     zustand.modus = m = m === 'planung' ? 'planung' : 'datei';
@@ -187,7 +165,6 @@
       ['Gewicht, etwa', z(k.gewicht / 10, 0) + '0 kg', 'gerechnet mit 470 kg/m³'], ['Bearbeitungen', z(k.bearbSumme)], ['Längstes Teil', meter(k.maxL)]
     ]);
 
-    zustand.preisNeu(true);
 
     var p = [], det = r.details || {};
     p.push(['ok', 'Datei gelesen: ' + esc(r.format) + (det.programm ? ', erzeugt mit ' + esc(det.programm) : '')]);
@@ -299,7 +276,6 @@
 
   function betriebe() {
     var drop = $('#la-drop'); if (!drop) return;
-    zustand.preisNeu = preisKasten($('#la-preis'), function () { return zustand.k ? { p: H.preis(zustand.k), extra: 'Verbindungsmittel, Lieferung, Planung' } : null; });
     // Am Handy gibt es kein Ziehen: Der Text sagt dort, was wirklich passiert.
     if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) {
       var dt = $('#la-drop-titel');
@@ -363,7 +339,6 @@
       var zeilen = [['Weg', esc((w.umfang || []).join(''))]];
       zeilen.push(['Dateien', zustand.dateien.length ? zustand.dateien.map(function (d) { return esc(d.name) + ' (' + esc(d.r ? d.r.format : 'Datei') + ', ' + groesse(d.groesse) + ')'; }).join('<br>') : 'keine, Unterlagen folgen']);
       if (m) zeilen.push(['Aus der Datei gelesen', z(k.teile) + ' Teile, ' + z(k.lfm, 1) + ' m, ' + z(k.m3, 2) + ' m³, ' + z(k.bearbSumme) + ' Bearbeitungen, längstes Teil ' + meter(k.maxL) + ', größter Querschnitt ' + z(k.maxB) + ' × ' + z(k.maxH) + ' mm']);
-      if (m) zeilen.push(['Preisschätzung', preisText(H.preis(k))]);
       if (m && zustand.wahl >= 0) zeilen.push(['Markiertes Bauteil', esc(auswahlText(m.zeilen[zustand.wahl]))]);
       zeilen.push(['Holz', esc((w.holz || []).join(''))], ['Übergabe', esc((w.uebergabe || []).join(''))]);
       if (form.termin.value) zeilen.push(['Wunschtermin', new Date(form.termin.value).toLocaleDateString('de-DE')]);
@@ -397,14 +372,13 @@
       tipp: 'Gezeigt wird das Holzgerüst ohne Verkleidung und Dachhaut.' }
   };
   var ARTEN = { schlepp: 'Schleppgaube', flach: 'Flachdachgaube' };
-  var bs = { typ: 'carport', art: 'schlepp', viewer: null, modell: null, erst: true, warte: 0, wahl: -1, preisNeu: function () { } };
+  var bs = { typ: 'carport', art: 'schlepp', viewer: null, modell: null, erst: true, warte: 0, wahl: -1 };
 
   function bsWert(n, v) { return TYPEN[bs.typ].r[n][4] === 'grad' ? v + '°' : meter(v); }
   function bsWerte() { return { b: +$('#bs-breite').value, t: +$('#bs-tiefe').value, h: +$('#bs-hoehe').value }; }
   function bsQuery() { var w = bsWerte(); return '?typ=' + bs.typ + (bs.typ === 'dachgaube' ? '&art=' + bs.art : '') + '&b=' + w.b + '&t=' + w.t + '&h=' + w.h; }
   function bsLink() { return location.origin + location.pathname + bsQuery() + '#planer'; }
   function bsName() { return bs.typ === 'dachgaube' ? ARTEN[bs.art] : TYPEN[bs.typ].name; }
-  function bsPreis() { return { p: H.preis(bs.k, { abbundSatz: 5.49 }), extra: bs.typ === 'dachgaube' ? 'Eindeckung, Fenster, Dämmung, Montage' : 'Verbindungsmittel, Eindeckung, Lieferung, Aufbau' }; }
   var STAERKE_TEILE = ['Sparren', 'Gaubensparren', 'Gaubenbalken', 'Pfette', 'Firstpfette', 'Wechsel unten', 'Wechsel oben', 'Pfosten'];
   function bsStaerken() {
     var ul = $('#bs-staerken-liste'); if (!ul) return;
@@ -437,7 +411,6 @@
     $('#bs-uebersicht').textContent = bsName() + ': ' + ['b', 't', 'h'].map(function (n) { return T.r[n][3] + ' ' + bsWert(n, w[n]); }).join(', ') + ' · ' + z(k.teile) + ' Holzteile, ' + z(k.lfm, 0) + ' m Holz';
     $$('#bs-paket button').forEach(function (x) { x.setAttribute('aria-pressed', (+x.dataset.b === w.b && (x.dataset.t === '' || +x.dataset.t === w.t) && +x.dataset.h === w.h) ? 'true' : 'false'); });
     bsStaerken();
-    bs.preisNeu();
     try { history.replaceState(null, '', location.pathname + bsQuery() + location.hash); } catch (e) { }
   }
   function bsTyp(typ, werte) {
@@ -472,7 +445,6 @@
     var buehne = $('#bs-buehne'); if (!buehne) return;
     var q = new URLSearchParams(location.search);
     if (q.get('art') === 'flach') bs.art = 'flach';
-    bs.preisNeu = preisKasten($('#bs-preis'), function () { return bs.k ? bsPreis() : null; });
     function los() {
       if (bs.viewer) return;
       try { bs.viewer = new Holz3D(buehne, { onSelect: bsWaehle }); bs.viewer.controls.enableZoom = false; } catch (e) { buehne.textContent = 'Die 3D-Vorschau braucht einen aktuellen Browser.'; }
@@ -501,7 +473,6 @@
       var zl = [['Weg', 'Online geplant'], ['Bauwerk', esc(bsName())]];
       ['b', 't', 'h'].forEach(function (n) { zl.push([T.r[n][3], bsWert(n, v[n])]); });
       zl.push(['Holzgerüst', z(bs.k.teile) + ' Teile, ' + z(bs.k.lfm, 0) + ' m Holz, ' + z(bs.k.m3, 2) + ' m³']);
-      zl.push(['Preisschätzung', preisText(bsPreis().p)]);
       if (bs.wahl >= 0) zl.push(['Markiertes Bauteil', esc(auswahlText(bs.modell.zeilen[bs.wahl]))]);
       zl.push(['Aufbau', esc((w.aufbau || []).join(''))]);
       // Erweiterte Optionen: nur, was sichtbar ist und gewaehlt wurde

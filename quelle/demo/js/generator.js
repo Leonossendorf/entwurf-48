@@ -109,19 +109,6 @@
     return k;
   };
 
-  /* Unverbindliche Preisschaetzung, netto ab Werk. Faustwerte aus zwei Angeboten von Schophuis (Nov. 2026):
-     Arbeitsvorbereitung pauschal + Holz je m3 (mit Verschnitt, bei grossen Mengen guenstiger) + Abbund je Laufmeter
-     (je mehr Teile pro Meter, desto aufwendiger: 2,96 bis 5,49 EUR). opt.abbundSatz ueberschreibt den Satz. */
-  Holz.preis = function (k, opt) {
-    opt = opt || {};
-    var m3 = k.m3 * 1.08;
-    var eurM3 = Math.round(Math.max(520, Math.min(600, 600 - (m3 - 1.6) / 9.24 * 78)));
-    var dichte = k.teile / Math.max(k.lfm, 1);
-    var eurLfm = opt.abbundSatz || Math.max(2.96, Math.min(5.49, 2.96 + (dichte - 0.24) / 0.15 * 2.53));
-    var av = opt.av == null ? 850 : opt.av, holz = m3 * eurM3, abbund = k.lfm * eurLfm, summe = av + holz + abbund;
-    return { av: av, m3: m3, eurM3: eurM3, holz: holz, lfm: k.lfm, eurLfm: eurLfm, abbund: abbund, summe: summe,
-      von: Math.floor(summe * 0.88 / 50) * 50, bis: Math.ceil(summe * 1.12 / 50) * 50 };
-  };
 
   Holz.zahl = function (x, n) {
     return (Math.round(x * Math.pow(10, n || 0)) / Math.pow(10, n || 0)).toLocaleString('de-DE', { minimumFractionDigits: n || 0, maximumFractionDigits: n || 0 });

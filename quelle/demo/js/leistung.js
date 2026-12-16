@@ -289,7 +289,7 @@
     var feld = $('.ls-wahl-feld', wurzel);
     function zeige(i) {
       var p = daten.punkte[i];
-      feld.innerHTML = (p.farben ? '<div class="ls-muster"><div style="background:' + p.farben[0] + '"><span>neu</span></div><div style="background:' + p.farben[1] + '"><span>' + esc(p.spaeter || 'nach Jahren') + '</span></div></div>' : '') +
+      feld.innerHTML = (p.farben ? '<div class="ls-muster"><div style="background:' + p.farben[0] + '"><span>neu</span></div><div style="background:' + p.farben[1] + '"><span>' + esc(p.spaeter || 'nach Jahren') + '</span></div>' + (p.dazu ? '<div style="background:' + p.dazu[0] + '"><span>' + esc(p.dazu[1]) + '</span></div>' : '') + '</div>' : '') +
         '<div class="ls-wahl-text"><div class="ls-wahl-kurz als-p">' + esc(p.kurz) + '</div><p>' + esc(p.text) + '</p>' +
         (p.liste ? '<ul>' + p.liste.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
         (p.link ? '<p><a class="la-knopf la-knopf-hell" href="' + esc(p.link[0]) + '">' + esc(p.link[1]) + ' &gt;</a></p>' : '') + '</div>';

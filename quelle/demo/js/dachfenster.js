@@ -8,7 +8,6 @@
    - Alte Groessencodes 1991 bis 2000: VELUX Dokument 7099 (Stand 01.12.2020), Tabelle 102 = CK02 bis 810 = UK10, Rahmenaussenmasse identisch.
    - Fenster vor 1991 (VL, VK, VU, VKU, Codes 021 bis 107): Masse aus der FAKRO-Austauschtabelle (gueltig ab 01.09.2017);
      VELUX nennt dafuer Austauschfenster in Y-Groessen (im VELUX Austausch-Berater am 25.11.2026 geprueft: VL 045 -> Y45, VK 065 -> Y65).
-   - Preise: VELUX UVP aus dem Konfigurator dachfensterkonfigurator.de, abgelesen am 25.11.2026. Einbau und Wechsel: Angabe Schophuis (Julius, 24.11.2026).
    - Wechsel: VELUX Dokument 7011 (Stand 01.02.2026): idealer Sparrenabstand = Fensterbreite + 4 bis 6 cm. */
 (function () {
   'use strict';
@@ -30,17 +29,9 @@
   var UNTERKANTE = { 30: [151, 141, 131, 120, 110], 40: [141, 128, 115, 101, 88], 50: [133, 117, 102, 85, 70] };
   var OBEN = 2.0, UNTEN_GRIFF_OBEN = 0.9, UNTEN_GRIFF_UNTEN = 1.2;   // VELUX-Empfehlung in Metern
 
-  /* VELUX Listenpreise (UVP inkl. MwSt., Euro): Einzelfenster, Schwingfenster mit Griff oben, Holz weiss lackiert.
-     T = Thermo (2-fach, Standard), E = Energie (3-fach). */
-  var PREIS = {
-    T: { CK02: 668, CK04: 720, CK06: 746, FK04: 746, FK06: 837, FK08: 876, MK04: 806, MK06: 876, MK08: 940, MK10: 1058, PK06: 985, PK08: 1065, PK10: 1153, SK06: 1085, SK08: 1158, SK10: 1266, UK04: 1085, UK08: 1259, UK10: 1451 },
-    E: { CK02: 784, CK04: 865, CK06: 921, FK04: 921, FK06: 1046, FK08: 1124, MK04: 1009, MK06: 1124, MK08: 1233, MK10: 1393, PK06: 1284, PK08: 1420, PK10: 1558, SK06: 1445, SK08: 1585, SK10: 1755, UK04: 1437, UK08: 1762, UK10: 2026 }
-  };
-  /* Aufpreis gegenueber Griff oben: Klapp-Schwing-Fenster (Griff unten) 337 Euro, Elektro und Solar je 367 Euro (gleiche Quelle). */
-  var AUFPREIS = { 'Griff oben': 0, 'Griff unten': 337, 'Elektrisch': 367, 'Solar': 367 };
-  /* Angabe Schophuis: Einbau rund 400 Euro je Fenster; Wechsel 300 Euro, meist ab 70 bis 80 cm Fensterbreite.
+  /* Angabe Schophuis (Julius, 24.11.2026): Wechsel meist ab 70 bis 80 cm Fensterbreite.
      Eigene Festlegung: ab 78 cm, weil ein 78er Fenster 82 bis 84 cm lichten Sparrenabstand braucht (VELUX Dokument 7011). */
-  var EINBAU = 400, WECHSEL = 300, WECHSEL_AB = 78, MWST = 1.19;
+  var WECHSEL_AB = 78;
 
   /* Fenster vor 1991: Groessencode -> Rahmenaussenmass in cm */
   var ALT = { '021': [54, 83], '023': [54, 103], '033': [64, 103], '035': [64, 123], '043': [74, 103], '045': [74, 123], '047': [74, 143], '065': [94, 124], '067': [94, 144], '085': [114, 124], '087': [114, 144], '107': [134, 144] };
@@ -173,30 +164,6 @@
     return 'Ihr Fenster sitzt hoch: unten ' + m(l.hu) + ', oben ' + m(l.ho) + '. Von Hand kommt man schlecht dran. Wir empfehlen: elektrisch oder Solar.';
   }
 
-  /* ---------- Preis: Listenpreis VELUX + Einbau + (bei neuen, breiten Fenstern) Wechsel; alles netto ---------- */
-  function bauart() {
-    if (s.bedienung !== 'Wie bisher') return s.bedienung;
-    return s.alt && s.alt.klapp ? 'Griff unten' : 'Griff oben';
-  }
-  function preis() {
-    var g = gr(), neu = s.vorhaben === 'neu';
-    if (!neu && !s.groesseBekannt) return null;
-    var fenster = (PREIS[s.glas === '3-fach' ? 'E' : 'T'][g[0]] + AUFPREIS[bauart()]) / MWST * s.anzahl;
-    var zl = [[s.anzahl > 1 ? s.anzahl + ' Fenster' : 'Fenster', 'Listenpreis von Velux', fenster], ['Einbau', s.anzahl > 1 ? s.anzahl + ' × ' + EINBAU + ' €' : '', EINBAU * s.anzahl]];
-    if (neu && g[1] >= WECHSEL_AB) zl.push(['Dachbalken versetzen', 'wahrscheinlich nötig', WECHSEL * s.anzahl]);
-    var sum = 0; zl.forEach(function (x) { sum += x[2]; });
-    sum = Math.round(sum / 10) * 10;
-    return { zeilen: zl, netto: sum, brutto: Math.round(sum * MWST / 10) * 10 };
-  }
-  function preisHtml() {
-    var p = preis();
-    if (!p) return '<h4>Was kostet das ungefähr?</h4><p class="df-klein">Den Preis nennen wir im Angebot, sobald wir die Größe kennen.</p>';
-    return '<h4>Was kostet das ungefähr?</h4><table>' + p.zeilen.map(function (x) {
-      return '<tr><td>' + x[0] + (x[1] ? ' <small>' + x[1] + '</small>' : '') + '</td><td>' + z(Math.round(x[2])) + ' €</td></tr>';
-    }).join('') + '<tr class="df-summe"><td>Zusammen etwa</td><td>' + z(p.netto) + ' €</td></tr></table>' +
-      '<p class="df-klein">Netto, zzgl. 19 % MwSt. (mit MwSt. etwa ' + z(p.brutto) + ' €). Extras wie Rollladen oder Innenverkleidung kommen dazu. Den festen Preis nennt unser Angebot nach dem Aufmaß.</p>';
-  }
-
   /* ---------- Bauzettel ---------- */
   function zettel() {
     var g = gr(), r = [['Vorhaben', VORHABEN[s.vorhaben], 'vorhaben']];
@@ -258,7 +225,6 @@
     });
     $('#df-bed-text').textContent = bedienText(l);
     $$('#df-glas button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.wert === s.glas ? 'true' : 'false'); });
-    $('#df-preis').innerHTML = preisHtml();
     $('#df-zettel').innerHTML = zettel().map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + ' <button type="button" class="df-aendern" data-zu="' + x[2] + '">ändern</button></dd></div>'; }).join('');
     $('#df-foto-tipp').textContent = neu ? 'Hilfreich: der Raum mit der Schräge und das Dach von außen' : 'Hilfreich: das Fenster innen, das Dach außen, das Typenschild';
   }
@@ -411,7 +377,6 @@
       $('#df-fehler').hidden = !!kontakt;
       if (!kontakt) { f.kontakt.focus(); return; }
       var zl = zettel().map(function (x) { return [x[0], esc(x[1])]; });
-      var pr = preis(); if (pr) zl.push(['Preis etwa', z(pr.netto) + ' € netto, zzgl. MwSt. (Schätzung der Website)']);
       if (f.name.value) zl.push(['Name', esc(f.name.value)]);
       if (f.ort.value) zl.push(['Ort', esc(f.ort.value)]);
       zl.push(['Rückmeldung an', esc(kontakt)]);

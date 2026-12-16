@@ -128,11 +128,6 @@
 /* Preis auf dem Bauzettel */
 .df-preis { margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--schwarz); }
 .la .df-preis h4 { margin: 0 0 8px; font-family: "Schophuis Text Bold", sans-serif !important; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--schwarz); }
-.df-preis table { width: 100%; border-collapse: collapse; }
-.df-preis td { padding: 6px 0; font-size: 16px; line-height: 1.3; border-bottom: 1px dashed #c9c6b4; vertical-align: baseline; }
-.df-preis td:last-child { text-align: right; white-space: nowrap; padding-left: 10px; font-family: "Schophuis Text Bold", sans-serif; }
-.df-preis td small { display: block; font-size: 13.5px; color: #5a6a3c; }
-.df-preis tr.df-summe td { border-bottom: 0; padding-top: 10px; font-family: "Schophuis Text Bold", sans-serif; font-size: 20px; color: #3f6b00; }
 .la .df-preis p.df-klein { margin: 6px 0 0; font-size: 14px; }
 .df-zettel .df-mehr { margin-top: 12px; }
 /* Ersatz-Vorschlag beim Typenschild */
