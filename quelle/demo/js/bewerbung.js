@@ -1,20 +1,8 @@
-/* Karriere: Bewerbungsformular in jeder Stelle. Entwurf: es wird nichts versendet, die Angaben lassen sich als Mail oeffnen. */
+/* Karriere: Bewerbungsformular in jeder Stelle. Die Bewerbung geht mit Unterlagen ueber den Mail-Dienst an info@schophuis-dach.de. */
 (function () {
   'use strict';
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
-  function kopiere(text, knopf) {
-    var alt = knopf.textContent;
-    function fertig() { knopf.textContent = 'Kopiert'; setTimeout(function () { knopf.textContent = alt; }, 1800); }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(fertig, function () { ersatz(); }); } else ersatz();
-    function ersatz() {
-      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); fertig(); } catch (e) { /* ohne Zwischenablage bleibt der Text sichtbar */ }
-      document.body.removeChild(t);
-    }
-  }
 
   function formular(bw) {
     var form = bw.querySelector('form'), box = bw.querySelector('.bw-danke'), fehler = bw.querySelector('.bw-fehler');
@@ -44,18 +32,10 @@
       });
       var n = form.elements.nachricht.value.trim();
       if (n) zl.push(['Nachricht', n]);
-      var text = 'Bewerbung über die Website\n\n' + zl.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') + '\n';
-      box.innerHTML = '<p class="bw-danke-titel">So kommt deine Bewerbung an</p>' +
-        '<p class="bw-entwurf-gross">Entwurf: Es wurde nichts versendet. In der fertigen Website geht die Bewerbung per E-Mail an Schophuis, und du bekommst eine Bestätigung.</p>' +
-        '<dl>' + zl.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
-        '<div class="bw-mail"><a class="bw-knopf" href="mailto:?subject=' + encodeURIComponent('Bewerbung: ' + form.dataset.stelle) + '&body=' + encodeURIComponent(text.slice(0, 1700)) + '">Als E-Mail senden &gt;</a>' +
-        '<button type="button" class="bw-link bw-kopie">Text kopieren</button>' +
-        '<button type="button" class="bw-link bw-zurueck">Bewerbung bearbeiten</button></div>' +
-        '<p class="bw-klein">In dieser Demo öffnet sich dein Mailprogramm ohne Empfänger und ohne Anhang.</p>';
-      form.hidden = true; box.hidden = false; box.focus({ preventScroll: true });
-      box.querySelector('.bw-zurueck').addEventListener('click', function () { box.hidden = true; form.hidden = false; });
-      box.querySelector('.bw-kopie').addEventListener('click', function () { kopiere(text, this); });
-      bw.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var dateien = [];
+      $$('input[type="file"]', form).forEach(function (i) { Array.prototype.forEach.call(i.files || [], function (d) { dateien.push(d); }); });
+      window.SchophuisAnfrage(box, form, { art: 'bewerbung', betreff: 'Bewerbung: ' + form.dataset.stelle, zeilen: zl.map(function (x) { return [esc(x[0]), esc(x[1])]; }),
+        kontakt: kontakt, name: name, dateien: dateien }, { du: true, dl: '', knopf: 'bw-link', danke: 'Wir schauen uns deine Bewerbung an und melden uns bei dir.' });
     });
   }
 

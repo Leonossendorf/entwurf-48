@@ -56,29 +56,19 @@
 
   /* ---------- Anfrage als Mail ---------- */
   function alsText(html) { var d = document.createElement('div'); d.innerHTML = String(html).replace(/<br\s*\/?>/gi, ', '); return d.textContent.trim(); }
-  function mailText(zeilen, zusatz) {
-    var t = 'Guten Tag,\n\nhier ist meine Anfrage über die Website:\n\n' + zeilen.map(function (x) { return x[0] + ': ' + alsText(x[1]); }).join('\n');
-    if (zusatz) t += '\n\n' + zusatz;
-    return t + '\n';
-  }
   function kopiere(text, knopf) {
     function ok() { var alt = knopf.textContent; knopf.textContent = 'Kopiert'; setTimeout(function () { knopf.textContent = alt; }, 1600); }
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, function () { ersatz(); }); } else ersatz();
     function ersatz() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { } document.body.removeChild(ta); }
   }
+  function dateienAus(form) { var l = []; $$('input[type="file"]', form).forEach(function (i) { Array.prototype.forEach.call(i.files || [], function (d) { l.push(d); }); }); return l; }
   function danke(box, form, zeilen, bild, text, mail) {
-    var body = mailText(zeilen, mail && mail.zusatz), betreff = (mail && mail.betreff) || 'Anfrage über die Website';
-    box.innerHTML = '<h3>So kommt die Anfrage an</h3><p class="la-entwurf la-entwurf-gross">Entwurf: Es wurde nichts versendet. ' + text + '</p>' +
-      '<div class="la-danke-innen">' + (bild ? '<img src="' + bild + '" alt="Vorschaubild des Modells">' : '') +
-      '<dl class="la-dl">' + zeilen.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl></div>' +
-      '<div class="la-mail"><a class="la-knopf la-mail-auf" href="mailto:?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(body.slice(0, 1700)) + '">Als E-Mail senden &gt;</a>' +
-      '<button type="button" class="la-link-hell la-mail-kopie">Text der Anfrage kopieren</button>' +
-      '<button type="button" class="la-link-hell la-zurueck-form">Anfrage bearbeiten</button></div>' +
-      '<p class="la-klein la-mail-hinweis">Die Mail enthält alle Angaben von oben. In der fertigen Website geht sie automatisch an Schophuis, mit Datei und Bild im Anhang. In dieser Demo öffnet sich Ihr Mailprogramm ohne Empfänger.</p>';
-    form.hidden = true; box.hidden = false; box.focus();
-    box.querySelector('.la-zurueck-form').addEventListener('click', function () { box.hidden = true; form.hidden = false; });
-    box.querySelector('.la-mail-kopie').addEventListener('click', function () { kopiere(body, this); });
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    mail = mail || {};
+    window.SchophuisAnfrage(box, form, {
+      betreff: mail.betreff || 'Anfrage über die Website', zeilen: zeilen, zusatz: mail.zusatz || '',
+      kontakt: form.kontakt.value.trim(), name: (form.name && form.name.value) || '',
+      bild: bild, dateien: mail.dateien || dateienAus(form)
+    }, { danke: text, vorher: bild ? '<div class="la-danke-innen"><img src="' + bild + '" alt="Vorschaubild des Modells"></div>' : '' });
   }
 
   /* ================= Startbild ================= */
@@ -124,7 +114,7 @@
     files = Array.prototype.slice.call(files || []); if (!files.length) return;
     zeigeErgebnis();
     files.forEach(function (f) {
-      var d = { name: f.name, groesse: f.size, status: 'liest' };
+      var d = { name: f.name, groesse: f.size, status: 'liest', datei: f };
       zustand.dateien.push(d); chipsDateien();
       H.lese(f).then(function (r) {
         d.r = r; d.status = 'ok'; chipsDateien();
@@ -346,8 +336,8 @@
       zeilen.push(['Rückmeldung an', esc(kontakt)]);
       if (form.nachricht.value) zeilen.push(['Nachricht', esc(form.nachricht.value)]);
       var zusatz = (m ? 'Stückliste:\n' + listeText(m.zeilen, 18) + '\n\n' : '') + (zustand.dateien.length ? 'Anhang: ' + zustand.dateien.map(function (d) { return d.name; }).join(', ') : '');
-      danke($('#la-danke-betrieb'), form, zeilen, bild, 'Schophuis bekommt die Anfrage mit Datei, Stückliste und Vorschaubild per E-Mail. Ihr bekommt eine Bestätigung an die angegebene Adresse.',
-        { betreff: 'Lohnabbund: ' + (form.betrieb.value || 'Anfrage') + (m ? ', ' + z(k.teile) + ' Teile' : ''), zusatz: zusatz });
+      danke($('#la-danke-betrieb'), form, zeilen, bild, 'Wir schauen uns Datei und Stückliste an und melden uns mit einem Angebot.',
+        { dateien: zustand.dateien.map(function (d) { return d.datei; }), betreff: 'Lohnabbund: ' + (form.betrieb.value || 'Anfrage') + (m ? ', ' + z(k.teile) + ' Teile' : ''), zusatz: zusatz });
     });
   }
 
@@ -472,7 +462,7 @@
       try { bild = bs.viewer.bild(); } catch (err) { bild = ''; }
       var zl = [['Weg', 'Online geplant'], ['Bauwerk', esc(bsName())]];
       ['b', 't', 'h'].forEach(function (n) { zl.push([T.r[n][3], bsWert(n, v[n])]); });
-      zl.push(['Holzgerüst', z(bs.k.teile) + ' Teile, ' + z(bs.k.lfm, 0) + ' m Holz, ' + z(bs.k.m3, 2) + ' m³']);
+      if (bs.k) zl.push(['Holzgerüst', z(bs.k.teile) + ' Teile, ' + z(bs.k.lfm, 0) + ' m Holz, ' + z(bs.k.m3, 2) + ' m³']);
       if (bs.wahl >= 0) zl.push(['Markiertes Bauteil', esc(auswahlText(bs.modell.zeilen[bs.wahl]))]);
       zl.push(['Aufbau', esc((w.aufbau || []).join(''))]);
       // Erweiterte Optionen: nur, was sichtbar ist und gewaehlt wurde
@@ -486,8 +476,8 @@
       zl.push(['Rückmeldung an', esc(kontakt)]);
       if (form.nachricht.value) zl.push(['Wünsche', esc(form.nachricht.value)]);
       zl.push(['Link zur Planung', '<a href="' + esc(bsLink()) + '">' + esc(bsLink()) + '</a>']);
-      danke($('#la-danke-privat'), form, zl, bild, 'Schophuis bekommt Maße, Stückliste und Vorschaubild per E-Mail und meldet sich mit einem Angebot.',
-        { betreff: bsName() + ' ' + meter(v.b) + (bs.typ === 'dachgaube' ? ' breit' : ' × ' + meter(v.t)), zusatz: 'Stückliste:\n' + listeText(bs.modell.zeilen, 14) });
+      danke($('#la-danke-privat'), form, zl, bild, 'Wir schauen uns Ihre Planung an und melden uns mit einem Angebot.',
+        { betreff: bsName() + ' ' + meter(v.b) + (bs.typ === 'dachgaube' ? ' breit' : ' × ' + meter(v.t)), zusatz: bs.modell ? 'Stückliste:\n' + listeText(bs.modell.zeilen, 14) : '' });
     });
   }
 
@@ -511,7 +501,7 @@
         if (form.name && !form.name.dataset.titel && form.name.value) zl.push(['Name', esc(form.name.value)]);
         zl.push(['Rückmeldung an', esc(kontakt)]);
         if (form.nachricht.value) zl.push(['Nachricht', esc(form.nachricht.value)]);
-        danke(box, form, zl, '', 'In der fertigen Website geht die Anfrage per E-Mail an Schophuis, und Sie bekommen eine Bestätigung.', { betreff: form.dataset.betreff || 'Anfrage' });
+        danke(box, form, zl, '', 'Wir melden uns so bald wie möglich bei Ihnen.', { betreff: form.dataset.betreff || 'Anfrage' });
       });
     });
   }

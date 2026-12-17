@@ -358,10 +358,7 @@
       if (form.ort.value) zl.push(['Ort', esc(form.ort.value)]);
       zl.push(['Rückmeldung an', esc(kontakt)]);
       if (form.nachricht.value) zl.push(['Nachricht', esc(form.nachricht.value)]);
-      box.innerHTML = '<h3>So kommt die Anfrage an</h3><p class="la-entwurf la-entwurf-gross">Entwurf: Es wurde nichts versendet. In der fertigen Website geht die Anfrage per E-Mail an Schophuis, und Sie bekommen eine Bestätigung.</p><dl class="la-dl">' +
-        zl.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl><p><button type="button" class="la-link-hell">Anfrage bearbeiten</button></p>';
-      form.hidden = true; box.hidden = false; box.focus();
-      box.querySelector('button').addEventListener('click', function () { box.hidden = true; form.hidden = false; });
+      window.SchophuisAnfrage(box, form, { betreff: form.dataset.seite + (art ? ': ' + art : ''), zeilen: zl, kontakt: kontakt, name: form.name.value });
     });
   }
 

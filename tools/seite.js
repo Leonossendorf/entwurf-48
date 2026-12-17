@@ -67,3 +67,54 @@
     o.observe(k);
   }
 })();
+
+/* ---------- Formulare: Anfragen und Bewerbungen gehen über den Mail-Dienst schophuis-kontakt an info@schophuis-dach.de ---------- */
+(function () {
+  'use strict';
+  var API = 'https://schophuis-kontakt.leon-ossendorf.workers.dev/api/anfrage', geladen = Date.now();
+  function txt(h) { var x = document.createElement('div'); x.innerHTML = String(h == null ? '' : h).replace(/<br\s*\/?>/gi, ', '); return x.textContent.trim(); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var a = new Uint8Array(16); crypto.getRandomValues(a); a[6] = a[6] & 15 | 64; a[8] = a[8] & 63 | 128;
+    var h = Array.prototype.map.call(a, function (b) { return (b + 256).toString(16).slice(1); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+  function png(url) { var b = atob(url.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: 'image/png' }); }
+  function senden(o) {
+    var fd = new FormData();
+    fd.append('art', o.art || 'anfrage'); fd.append('betreff', o.betreff || 'Anfrage');
+    fd.append('zeilen', JSON.stringify((o.zeilen || []).map(function (z) { return [txt(z[0]), txt(z[1])]; })));
+    if (o.zusatz) fd.append('zusatz', o.zusatz);
+    fd.append('kontakt', o.kontakt || ''); fd.append('name', o.name || ''); fd.append('seite', location.pathname);
+    fd.append('dauer', String(Date.now() - geladen)); fd.append('id', uuid());
+    (o.dateien || []).forEach(function (d) { if (d && d.size) fd.append('dateien', d, d.name); });
+    if (o.bild && /^data:image\/png;base64,/.test(o.bild)) { try { fd.append('bild', png(o.bild), 'vorschau.png'); } catch (e) { /* ohne Vorschaubild weiter */ } }
+    return fetch(API, { method: 'POST', body: fd }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, fehler: j.error || '' }; });
+    }, function () { return { ok: false, fehler: '' }; });
+  }
+  /* box: Feld für die Rückmeldung, form: wird nach dem Senden ausgeblendet, o: Angaben, v: {du, danke, vorher, dl, knopf} */
+  window.SchophuisAnfrage = function (box, form, o, v) {
+    v = v || {};
+    var du = !!v.du, dl = v.dl == null ? 'la-dl' : v.dl, kn = v.knopf || 'la-link-hell', zl = o.zeilen || [], was = du ? 'Bewerbung' : 'Anfrage';
+    var liste = '<dl' + (dl ? ' class="' + dl + '"' : '') + '>' + zl.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>';
+    var knopf = form.querySelector('[type="submit"]');
+    if (knopf) { if (knopf.dataset.text == null) knopf.dataset.text = knopf.innerHTML; knopf.disabled = true; knopf.innerHTML = 'Wird gesendet …'; }
+    return senden(o).then(function (e) {
+      if (knopf) { knopf.disabled = false; knopf.innerHTML = knopf.dataset.text; }
+      if (e.ok) {
+        box.innerHTML = '<h3>' + (du ? 'Danke, deine Bewerbung ist da!' : 'Danke! Ihre Anfrage ist bei uns.') + '</h3><p>' + (v.danke || (du ? 'Wir melden uns bei dir.' : 'Wir melden uns so bald wie möglich bei Ihnen.')) + '</p>' +
+          (v.vorher || '') + liste + '<p><button type="button" class="' + kn + ' sh-weiter">' + (du ? 'Bewerbung ansehen und ändern' : 'Neue Anfrage') + '</button></p>';
+      } else {
+        box.innerHTML = '<h3>Das hat leider nicht geklappt.</h3><p>' + esc(e.fehler || ('Die ' + was + ' konnte nicht gesendet werden. ' + (du ? 'Ruf uns gern an: 05973 909635, oder schreib an info@schophuis-dach.de.' : 'Rufen Sie uns gern an: 05973 909635, oder schreiben Sie an info@schophuis-dach.de.'))) + '</p>' +
+          '<p><button type="button" class="' + kn + ' sh-weiter">Zurück zur ' + was + '</button></p>';
+      }
+      box.querySelector('.sh-weiter').addEventListener('click', function () { box.hidden = true; form.hidden = false; });
+      form.hidden = true; box.hidden = false;
+      if (box.focus) box.focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return e.ok;
+    });
+  };
+})();

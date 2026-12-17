@@ -383,13 +383,8 @@
       if (fotos.length) zl.push(['Fotos', esc(fotos.map(function (x) { return x.datei.name; }).join(', '))]);
       if (f.nachricht.value) zl.push(['Nachricht', esc(f.nachricht.value)]);
       var bild = s.vorhaben === 'neu' ? '<img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(schnitt()) + '" alt="Zeichnung: Dachfenster im Raum">' : '';
-      var text = 'Guten Tag,\n\nhier ist meine Anfrage zum Dachfenster:\n\n' + zl.map(function (x) { var d = document.createElement('div'); d.innerHTML = x[1]; return x[0] + ': ' + d.textContent; }).join('\n') + '\n';
-      box.innerHTML = '<h3>So kommt die Anfrage an</h3><p class="la-entwurf la-entwurf-gross">Entwurf: Es wurde nichts versendet. Schophuis bekommt alle Angaben' + (bild ? ' mit Zeichnung' : '') + ' und Fotos per E-Mail und meldet sich für einen Termin.</p>' +
-        '<div class="la-danke-innen">' + bild + '<dl class="la-dl">' + zl.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl></div>' +
-        '<div class="la-mail"><a class="la-knopf la-mail-auf" href="mailto:?subject=' + encodeURIComponent('Dachfenster: ' + VORHABEN[s.vorhaben]) + '&body=' + encodeURIComponent(text.slice(0, 1700)) + '">Als E-Mail senden &gt;</a>' +
-        '<button type="button" class="la-link-hell df-bearbeiten">Anfrage bearbeiten</button></div>';
-      karton.hidden = true; box.hidden = false; box.focus();
-      $('.df-bearbeiten', box).addEventListener('click', function () { box.hidden = true; karton.hidden = false; });
+      window.SchophuisAnfrage(box, karton, { betreff: 'Dachfenster: ' + VORHABEN[s.vorhaben], zeilen: zl, kontakt: kontakt, name: f.name.value,
+        dateien: fotos.map(function (x) { return x.datei; }) }, { danke: 'Wir schauen uns alles an und melden uns für einen Termin.', vorher: bild ? '<div class="la-danke-innen">' + bild + '</div>' : '' });
     });
   }
 

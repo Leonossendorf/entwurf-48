@@ -342,6 +342,7 @@ for seite, meta in S.items():
     if seite == '404/':
         inhalt.find('h1').string = 'Hier fehlt ein Ziegel!'; inhalt.find('p').replace_with(BeautifulSoup('<div class="impressum"><p>Diese Seite gibt es nicht oder nicht mehr.</p><p><a href="/">Zur Startseite</a></p></div>', 'html.parser'))
     if seite == 'impressum/': inhalt.find('p').replace_with(BeautifulSoup(lies('tools/impressum.html'), 'html.parser'))
+    if seite == 'datenschutz/': inhalt.find('p').replace_with(BeautifulSoup(lies('tools/datenschutz.html'), 'html.parser'))
 
     # --- Fettschrift: ganze Absaetze und Listen nur fett aussehen lassen, nicht als "wichtig" auszeichnen
     for x in d.select('main strong'):
