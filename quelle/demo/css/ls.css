@@ -65,6 +65,7 @@
 
 /* ---------- Leistungen ---------- */
 .ls-leistung-raster { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; margin-top: 56px; text-align: left; align-items: start; }
+.ls-leistung-raster.ls-ohne-foto { grid-template-columns: minmax(0, 1fr); max-width: 860px; margin-left: auto; margin-right: auto; }
 .ls figure.ls-foto { margin: 10px 0 0; background: #fff; padding: 12px 12px 0; box-shadow: 0 18px 44px rgba(0, 46, 24, .2); transform: rotate(-1.6deg); }
 .ls figure.ls-foto img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 5.4; object-fit: cover; }
 .ls figure.ls-foto figcaption { padding: 10px 2px 12px; font-family: "Schophuis Text Bold", sans-serif !important; font-size: 16px; }
