@@ -263,3 +263,12 @@
 .la .bs-staerken li.bs-neu { animation: bsNeu 1.6s ease-out; }
 @keyframes bsNeu { 0% { background: rgba(128, 178, 69, .45); } 100% { background: transparent; } }
 .la p.bs-staerken-info { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #3d4a2a; opacity: 1; }
+
+/* Regler direkt unter dem 3D-Modell (18.12.2026), Holzstaerken eingeklappt unter Zusatzinfos */
+.bs-regler.bs-regler-unter, .bs-regler.ds-regler { margin: 18px 0 8px; }
+.la details.bs-zusatz { margin: 26px 0 0; border-top: 2px solid rgba(0, 46, 24, .2); border-bottom: 2px solid rgba(0, 46, 24, .2); }
+.la details.bs-zusatz summary { cursor: pointer; font-family: "Schophuis Text Bold", sans-serif; font-size: 17px; padding: 12px 0; }
+.la details.bs-zusatz summary span { font-family: inherit; font-weight: normal; opacity: .7; font-size: 15px; margin-left: 6px; }
+.la details.bs-zusatz .bs-staerken { margin: 0 0 16px; }
+.bs-links .la-kpi { margin-top: 24px; }
+.ds-formen-raster .la-kpi { margin-top: 22px; }

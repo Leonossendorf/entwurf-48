@@ -68,3 +68,24 @@ picture{display:contents}
 .dach-kante{display:block;width:100%;height:auto;aspect-ratio:2270.6/195.8;margin-top:-1px}
 .fliess{margin-block-start:.7em!important}
 .fliess a{color:#4f6900!important;text-decoration:underline!important;text-underline-offset:3px}
+
+/* Knopf Online-Konfigurator im Kopf, nur solange das Menue zugeklappt ist (unter 1280 px) */
+.konfi{display:none;position:relative;align-self:center}
+@media (max-width:1279.98px){.konfi{display:block}
+.mw-unset>.wp-block-columns:has(.konfi){flex:1 1 auto;min-width:0;justify-content:flex-end;padding-right:16px}
+.placeholder-menu:has(>.konfi){display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 1 auto}
+.placeholder-menu>nav{flex:none;margin:0!important;padding:0!important;align-self:center}}
+.konfi summary{list-style:none;cursor:pointer;background:#5f7e00;color:#fff;font-family:"Schophuis Text Bold",sans-serif;font-size:14px;line-height:1.15;padding:9px 11px;white-space:nowrap;border-radius:2px}
+.konfi summary::-webkit-details-marker{display:none}
+.konfi summary::after{content:"";display:inline-block;margin-left:7px;border:5px solid transparent;border-top-color:#fff;border-bottom-width:0;vertical-align:2px}
+.konfi[open] summary::after{border-top-width:0;border-bottom:5px solid #fff}
+.konfi-liste{position:absolute;right:-36px;top:calc(100% + 12px);z-index:100;width:min(320px,calc(100vw - 24px));background:#fff;color:#0d0d0d;box-shadow:0 14px 34px rgba(0,46,24,.25);border-top:6px solid #5f7e00;padding:14px 16px 8px;text-align:left}
+.konfi-liste p.konfi-titel{margin:0 0 4px;font-family:"Schophuis Text Bold",sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#3d4a2a}
+.konfi-liste ul{list-style:none;margin:0;padding:0}
+.konfi-liste li{border-top:1px solid #dfe3d4}
+.konfi-liste li:first-child{border-top:0}
+.konfi-liste a{display:block;padding:11px 0;text-decoration:none;color:#0d0d0d}
+.konfi-liste a b{display:block;font-family:"Schophuis Text Bold",sans-serif;font-weight:normal;font-size:17px;color:#002e18}
+.konfi-liste a span{display:block;font-size:15px;color:#3d4a2a}
+.konfi-liste a:hover b,.konfi-liste a:focus-visible b{text-decoration:underline}
+@media (max-width:400px){.konfi summary{font-size:13px;padding:8px 8px}.konfi summary::after{margin-left:5px}.placeholder-menu:has(>.konfi){gap:8px}.mw-unset>.wp-block-columns:has(.konfi){padding-right:10px}}

@@ -118,3 +118,11 @@
     });
   };
 })();
+
+/* Knopf Online-Konfigurator: schliesst nach der Wahl und beim Tippen daneben */
+(function () {
+  var k = document.querySelector('.konfi'); if (!k) return;
+  k.addEventListener('click', function (e) { if (e.target.closest('a')) k.removeAttribute('open'); });
+  document.addEventListener('click', function (e) { if (k.open && !k.contains(e.target)) k.removeAttribute('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && k.open) { k.removeAttribute('open'); k.querySelector('summary').focus(); } });
+})();

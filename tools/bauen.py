@@ -147,6 +147,12 @@ def schrift(datei):
 SCHRIFT = {f: schrift(f) for f in ('SchophuisTitel.woff2', 'SchophuisText-Regular.woff2', 'SchophuisText-Bold.woff2')}
 
 VOR = lies('tools/vor.css'); NACH = lies('tools/nach.css')
+KONFI = ('<details class="konfi"><summary>Online-Konfigurator</summary><div class="konfi-liste"><p class="konfi-titel">Unsere Online-Planer</p><ul>'
+         '<li><a href="/lohnabbund/privat/#planer"><b>Carport, Gartenhaus und mehr</b><span>Bausatz in 3D planen</span></a></li>'
+         '<li><a href="/dachdeckerei/dachfenster/#planer"><b>Dachfenster</b><span>In 2 Minuten geplant</span></a></li>'
+         '<li><a href="/zimmerei/dachstuehle/#formen"><b>Dachstuhl</b><span>Drei Dachformen zum Anfassen</span></a></li>'
+         '<li><a href="/lohnabbund/unternehmen/#datei"><b>Abbund für Betriebe</b><span>Datei hochladen, sofort ansehen</span></a></li>'
+         '</ul></div></details>')
 BG = {}                                           # schwere Hintergrundbilder im CSS -> Variable mit kleiner Fassung am Handy
 def css_bilder(css):
     def einer(m):
@@ -213,6 +219,8 @@ for seite, meta in S.items():
         a.attrs.pop('aria-current', None); h = a['href']
         if seite and pfad_s == h: a['aria-current'] = 'page'
         elif seite and pfad_s.startswith(h) and pfad_s != '/dachdeckerei/dachfenster/': a['aria-current'] = 'true'
+    # Handy und Tablet (Menue zugeklappt, unter 1280 px): Knopf "Online-Konfigurator" mit Uebersicht aller Planer (Leon, 18.12.2026)
+    nav.insert_before(BeautifulSoup(KONFI, 'html.parser'))
     lo = d.select_one('.custom-logo-link'); lo.append(BeautifulSoup('<span class="nur-vorlesen">Zur Startseite</span>', 'html.parser'))
 
     # --- Inhalt in <main>
