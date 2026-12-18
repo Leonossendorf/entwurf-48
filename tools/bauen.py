@@ -150,7 +150,6 @@ VOR = lies('tools/vor.css'); NACH = lies('tools/nach.css')
 KONFI = ('<details class="konfi"><summary>Online-Konfigurator</summary><div class="konfi-liste"><p class="konfi-titel">Unsere Online-Planer</p><ul>'
          '<li><a href="/lohnabbund/privat/#planer"><b>Carport, Gartenhaus und mehr</b><span>Bausatz in 3D planen</span></a></li>'
          '<li><a href="/dachdeckerei/dachfenster/#planer"><b>Dachfenster</b><span>In 2 Minuten geplant</span></a></li>'
-         '<li><a href="/zimmerei/dachstuehle/#formen"><b>Dachstuhl</b><span>Drei Dachformen zum Anfassen</span></a></li>'
          '<li><a href="/lohnabbund/unternehmen/#datei"><b>Abbund für Betriebe</b><span>Datei hochladen, sofort ansehen</span></a></li>'
          '</ul></div></details>')
 BG = {}                                           # schwere Hintergrundbilder im CSS -> Variable mit kleiner Fassung am Handy
