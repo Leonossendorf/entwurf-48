@@ -97,3 +97,12 @@ picture{display:contents}
 button.ds-knopf{font:inherit;font-family:"Schophuis Text Bold",sans-serif;cursor:pointer;background:#002e18;color:#fff;border:0;padding:12px 18px;border-radius:2px}
 button.ds-knopf[aria-pressed=true]{background:#5f7e00}
 button.ds-knopf:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}
+
+/* Kontaktzeile in der Fusszeile */
+footer address.fuss-kontakt{font-style:normal;color:#fff;display:flex;flex-wrap:wrap;gap:.2em 0;padding:1.8rem 0 0;margin-bottom:-.6rem;font-size:1rem;line-height:1.5}
+footer address.fuss-kontakt span{white-space:nowrap}
+footer address.fuss-kontakt span+span::before{content:"|";margin:0 .8em;opacity:.7}
+footer address.fuss-kontakt strong{font-family:"Schophuis Text Bold",sans-serif;font-weight:normal}
+footer address.fuss-kontakt a{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:1100px){footer address.fuss-kontakt{flex-direction:column;gap:.15em}footer address.fuss-kontakt span+span::before{content:none}footer address.fuss-kontakt a{display:inline-block;padding:.35em 0}}
+@media (max-width:1499.98px){footer .footer-inner,footer address.fuss-kontakt{padding-left:22px!important;padding-right:22px!important}}

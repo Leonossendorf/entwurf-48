@@ -147,6 +147,8 @@ def schrift(datei):
 SCHRIFT = {f: schrift(f) for f in ('SchophuisTitel.woff2', 'SchophuisText-Regular.woff2', 'SchophuisText-Bold.woff2')}
 
 VOR = lies('tools/vor.css'); NACH = lies('tools/nach.css')
+FUSS = ('<address class="fuss-kontakt alignwide"><span>Erich-Kästner-Straße 37</span> <span>48485 Neuenkirchen</span> '
+        '<span>Telefon <a href="tel:+495973909635">05973 909635</a></span> <span><a href="mailto:info@schophuis-dach.de">info@schophuis-dach.de</a></span></address>')
 KONFI = ('<details class="konfi"><summary>Online-Konfigurator</summary><div class="konfi-liste"><p class="konfi-titel">Unsere Online-Planer</p><ul>'
          '<li><a href="/lohnabbund/privat/#planer"><b>Carport, Gartenhaus und mehr</b><span>Bausatz in 3D planen</span></a></li>'
          '<li><a href="/dachdeckerei/dachfenster/#planer"><b>Dachfenster</b><span>In 2 Minuten geplant</span></a></li>'
@@ -283,6 +285,11 @@ for seite, meta in S.items():
     for i in d.find_all('image'):
         p = pfad(i['href']); i['href'] = kopie(p) if p.suffix == '.svg' else webp(p, groesse(p)[0], 90)
     for im in d.select('.footer-social img'): im['width'] = im['height'] = '20'
+    # Kontaktzeile in der Fusszeile jeder Seite (20.12.2026): Name, Anschrift, Telefon und Mail zum Antippen. Vorher standen sie nur im Impressum.
+    fi = d.select_one('footer .footer-inner')
+    if fi is not None:
+        fi.insert_before(BeautifulSoup(FUSS, 'html.parser'))
+        for x in fi.select('a[href="/datenschutz"]'): x['href'] = '/datenschutz/'
     for a, t in (('facebook', 'Schophuis auf Facebook'), ('instagram', 'Schophuis auf Instagram')):
         for x in d.select(f'footer a[href*="{a}"]'): x.append(BeautifulSoup(f'<span class="nur-vorlesen">{t}</span>', 'html.parser')); x['rel'] = 'noopener'; x['target'] = '_blank'
 
