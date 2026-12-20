@@ -5,6 +5,14 @@
   var d = document, ich = d.currentScript, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function alle(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
 
+  /* ---------- Besucherzaehlung ohne Cookies: erst nach dem Laden nachholen (tools/zaehlung.js) ---------- */
+  var zq = ich && ich.getAttribute('data-zaehl');
+  if (zq) {
+    var zl = function () { var x = d.createElement('script'); x.src = zq; x.async = true; d.head.appendChild(x); };
+    var zs = function () { if (window.requestIdleCallback) requestIdleCallback(zl, { timeout: 4000 }); else setTimeout(zl, 1200); };
+    if (d.readyState === 'complete') zs(); else window.addEventListener('load', zs);
+  }
+
   /* ---------- Menue am Handy ---------- */
   var auf = d.querySelector('.wp-block-navigation__responsive-container-open'), zu = d.querySelector('.wp-block-navigation__responsive-container-close'), m = d.getElementById('modal-1');
   function menue(offen) {
@@ -104,6 +112,7 @@
     return senden(o).then(function (e) {
       if (knopf) { knopf.disabled = false; knopf.innerHTML = knopf.dataset.text; }
       if (e.ok) {
+        if (window.lzZaehl) window.lzZaehl('ab');
         box.innerHTML = '<h3>' + (du ? 'Danke, deine Bewerbung ist da!' : 'Danke! Ihre Anfrage ist bei uns.') + '</h3><p>' + (v.danke || (du ? 'Wir melden uns bei dir.' : 'Wir melden uns so bald wie möglich bei Ihnen.')) + '</p>' +
           (v.vorher || '') + liste + '<p><button type="button" class="' + kn + ' sh-weiter">' + (du ? 'Bewerbung ansehen und ändern' : 'Neue Anfrage') + '</button></p>';
       } else {

@@ -175,6 +175,7 @@ def bg_var(css):
 
 seiten = {}
 JS_SEITE = js(['tools/seite.js'], 'seite')
+JS_ZAEHL = js(['tools/zaehlung.js'], 'zaehlung')
 NUR_THREE = js(['demo/vendor/three.min.js'], 'three')
 MODELL = js(['demo/vendor/three.min.js', 'demo/vendor/OrbitControls.js', 'demo/js/holz3d.js', 'demo/js/generator.js'], 'modell')
 
@@ -300,6 +301,16 @@ for seite, meta in S.items():
     if meta.get('ober'):
         o = d.new_tag('span'); o['class'] = 'ober'; o.string = meta['ober']; h1.insert(0, o); h1.insert(1, ' ')
     if meta.get('unter'): d.select_one('p.la-unterzeile').string = meta['unter']
+    # Suchwort in der Hauptueberschrift (20.12.2026): Die Unterzeile unter dem Schild gehoert jetzt zur h1. Aussehen bleibt gleich (Regel in la.css).
+    uz = h1.find_next_sibling() if h1 is not None and 'la-schild' in h1.get('class', []) else None
+    if uz is not None and 'la-unterzeile' in uz.get('class', []):
+        uz.extract(); uz.name = 'span'; uz['class'] = ['la-unterzeile']; h1.append(' '); h1.append(uz)
+    if h1 is not None and h1.select_one('.la-s1') is not None: h1.select_one('.la-s1').insert_after(' ')
+    # Teamfotos: Name und Beruf aus der Zeile darunter als Bildbeschreibung
+    for k in d.select('.team-container'):
+        foto, zeile = k.find('img'), k.select_one('.team-tagline')
+        if foto is not None and zeile is not None and not foto.get('alt'):
+            foto['alt'] = ', '.join(x.strip() for x in zeile.get_text('|', strip=True).split('|') if x.strip())
 
     # --- WhatsApp: schlichter Knopf statt Plugin
     for s in d.select('svg[role=img]'):
@@ -327,7 +338,7 @@ for seite, meta in S.items():
         if not s.find(re.compile('^h[1-6]$')): s.name = 'div'
 
     # --- Skripte
-    ende = [f'<script src="{JS_SEITE}" data-modell="{MODELL}" defer></script>']; seitenjs = lies('tools/seite.js')
+    ende = [f'<script src="{JS_SEITE}" data-modell="{MODELL}" data-zaehl="{JS_ZAEHL}" defer></script>']; seitenjs = lies('tools/seite.js')
     eigen = [s for s in skripte if not s.startswith('/demo/vendor/') and not s.endswith('/seite.js')]
     for s in eigen: seitenjs += lies(s)
     if any('leistung' in s for s in eigen): ende.append(f'<script src="{js(["demo/js/leistung.js"], "leistung")}" data-three="{NUR_THREE}" defer></script>')

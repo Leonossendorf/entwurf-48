@@ -89,3 +89,11 @@ picture{display:contents}
 .konfi-liste a span{display:block;font-size:15px;color:#3d4a2a}
 .konfi-liste a:hover b,.konfi-liste a:focus-visible b{text-decoration:underline}
 @media (max-width:400px){.konfi summary{font-size:13px;padding:8px 8px}.konfi summary::after{margin-left:5px}.placeholder-menu:has(>.konfi){gap:8px}.mw-unset>.wp-block-columns:has(.konfi){padding-right:10px}}
+
+/* Datenschutz: Liste und Knopf im Abschnitt Besucherzaehlung */
+.impressum ul{margin:0 auto 1em;padding-left:1.2em;text-align:left;max-width:34em}
+.impressum li{margin:0 0 .35em}
+.impressum h2[id]{scroll-margin-top:90px}
+button.ds-knopf{font:inherit;font-family:"Schophuis Text Bold",sans-serif;cursor:pointer;background:#002e18;color:#fff;border:0;padding:12px 18px;border-radius:2px}
+button.ds-knopf[aria-pressed=true]{background:#5f7e00}
+button.ds-knopf:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}

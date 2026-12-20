@@ -272,3 +272,8 @@
 .la details.bs-zusatz .bs-staerken { margin: 0 0 16px; }
 .bs-links .la-kpi { margin-top: 24px; }
 .ds-formen-raster .la-kpi { margin-top: 22px; }
+
+/* Unterzeile als Teil der Hauptueberschrift (20.12.2026): sieht aus wie p.la-unterzeile, steht aber fuer Suchmaschinen in der h1 */
+.la h1.la-schild span.la-unterzeile { align-self: flex-start; display: inline-block; margin: 20px 0 0; background: #fff; color: #5c7a00; font-family: "Schophuis Text Bold", sans-serif !important; font-size: clamp(18px, 2vw, 30px); line-height: 1.5; padding: .3em .7em; white-space: nowrap; transform: rotate(-2deg); clip-path: none; animation: la-rein .7s .45s both cubic-bezier(.2, .7, .2, 1); }
+@media (max-width: 980px) { .la h1.la-schild span.la-unterzeile { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { .la h1.la-schild span.la-unterzeile { animation: none; } }
