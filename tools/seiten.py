@@ -1,7 +1,7 @@
 # Texte fuer Google je Seite: Titel (bis rund 60 Zeichen), Beschreibung (bis rund 155 Zeichen),
 # ober = kleine Zeile ueber der Hauptueberschrift (nur Seiten, deren Ueberschrift ein reiner Spruch ist), unter = Zeile unter dem Spruch
 S = {
-'': dict(t='Zimmerei und Dachdecker in Neuenkirchen | Schophuis', d='Schophuis ist Ihre Zimmerei und Dachdeckerei in Neuenkirchen bei Rheine: Dachstuhl, Steildach, Flachdach, Dachfenster und Holz nach Maß. Meisterbetrieb.', ober='Zimmerei und Dachdecker in Neuenkirchen'),
+'': dict(t='Zimmerei und Dachdeckerei aus Neuenkirchen | Schophuis', d='Schophuis ist Ihre Zimmerei und Dachdeckerei in Neuenkirchen bei Rheine: Dachstuhl, Steildach, Flachdach, Dachfenster und Holz nach Maß. Meisterbetrieb.', ober='Zimmerei und Dachdeckerei aus Neuenkirchen'),
 'zimmerei/': dict(t='Zimmerei in Neuenkirchen bei Rheine | Schophuis', d='Zimmerei Schophuis in Neuenkirchen bei Rheine: Dachstühle, Holzrahmenbau, Anbau, Aufstockung, Fachwerk, Terrassen und Dachdämmung vom Meisterbetrieb.', ober='Zimmerei in Neuenkirchen bei Rheine'),
 'dachdeckerei/': dict(t='Dachdecker in Neuenkirchen bei Rheine | Schophuis', d='Dachdeckerei Schophuis in Neuenkirchen bei Rheine: Dach neu decken, Flachdach abdichten, Dachfenster, Dachrinnen, Fassade und Reparatur vom Meister.', ober='Dachdecker in Neuenkirchen bei Rheine'),
 'unternehmen/': dict(t='Unser Team: Zimmerer und Dachdecker | Schophuis', d='Das Team von Schophuis in Neuenkirchen bei Rheine: Zimmerer, Dachdecker und Klempnermeister mit eigenen Azubis. Geschäftsführer: Steffen Schophuis und Julius Perick.', ober='Zimmerei und Dachdeckerei Schophuis'),
